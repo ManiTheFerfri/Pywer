@@ -73,9 +73,9 @@ Incoming Bedrock datagrams flow through RakNet framing, pure-Python `ECDH P-384 
 | **Game Target** | Minecraft: Bedrock Edition `1.21.50` · Protocol `766` |
 | **Networking** | RakNet UDP, ping/pong, ACK/NACK, `ECDH P-384` / `ES384` / `AES-256-CTR`, zlib batching |
 | **World & Entities** | Chunk streaming, async worker pool, persistence, `32³` grid, arrows/snowballs, items, zombies & cows |
-| **Inventory** | Server-authoritative 36-slot inventory, chests, double chests, 2×2 & 3×3 crafting, recipes |
+| **Inventory** | Server-authoritative 36-slot inventory, chests, double chests, furnaces, 2×2 & 3×3 crafting, full vanilla recipes & item NBT |
+| **Survival** | Health, damage (environmental/explosions/armor/absorption), hunger/regeneration/starvation, XP orbs/levels, status effects, food & potions |
 | **Extensibility** | `.pywer` packager (`tools/pywer_pack.py`), DFS dependency graph, `/` & `!` commands, tick/async scheduler |
-| **Next up** | Survival overhaul — furnaces, full vanilla recipes, hunger, XP orbs, effects, `/gamemode` / `/op` / `/deop` ([PR #2](https://github.com/ManiTheFerfri/Pywer/pull/2)) |
 
 > **Before exposing to the public internet:** Pywer runs in **offline mode** (no Mojang/Xbox login verification), its pure-Python crypto is **not constant-time**, and `.pywer` plugins run **unsandboxed** in-process. If you use `--proxy` behind WaterdogPE, always bind to `127.0.0.1` or a private interface. Read [SECURITY.md](SECURITY.md) first.
 
@@ -179,6 +179,8 @@ Works with both `/` and `!` prefixes in-game and from the console:
 | `/pos` | — | Position, rotation, ground state, and fall distance |
 | `/tp <x> <y> <z>` | `/teleport` | Teleports to absolute or relative (`~`) coordinates |
 | `/give <item> [n] [slot]` | — | Adds an item stack to your inventory |
+| `/gamemode <mode>` | `/gm` | Changes game mode (survival/creative/adventure/spectator or 0–3) |
+| `/op <player>` · `/deop <player>` | — | Grants or revokes operator status |
 | `/setblock <x> <y> <z> <block>` | — | Places a block at coordinates (supports `~`) |
 | `/inv` · `/blocks` · `/items` · `/tools` | — | Inspect inventory, registries, or grab wooden tools |
 
@@ -204,7 +206,7 @@ python tools/pywer_pack.py examples/sample_plugin -o /tmp/SamplePlugin.pywer
 | `pywer/protocol/`, `pywer/packets/`, `pywer/data/` | Protocol 766 codecs, packet builders, `BedrockData` item table |
 | `pywer/player/`, `pywer/world/`, `pywer/entity/` | Sessions, movement, inventory, crafting, chunks, physics, mobs |
 | `pywer/event/`, `pywer/command/`, `pywer/plugin/`, `pywer/scheduler/` | Event bus, commands, virtual `.pywer` loader, scheduler |
-| `tools/`, `tests/`, `examples/` | Packager CLI, smoke tests, 315+ unit tests, sample plugin |
+| `tools/`, `tests/`, `examples/` | Packager CLI, smoke tests, 380+ unit tests, sample plugin |
 
 </details>
 

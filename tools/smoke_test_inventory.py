@@ -21,10 +21,13 @@ from pywer.player.inventory_manager import (
     ACTION_CREATE_OUTPUT,
     ACTION_CREATIVE_CREATE,
 )
+from pywer.data.registries import CREATIVE_ITEMS
 from pywer.player.recipes import (
     ID_LOG,
     ID_PLANKS,
     ID_CRAFTING_TABLE,
+    ID_STICK,
+    ID_WOODEN_SWORD,
 )
 from pywer.protocol.inventory import WINDOW_WORKBENCH, WINDOW_CONTAINER
 
@@ -109,7 +112,7 @@ def run_smoke_test():
     # Sword: row 0 plank (slot 1), row 1 plank (slot 4), row 2 stick (slot 7)
     craft3x3.items[1] = (ID_PLANKS, 1, 0)
     craft3x3.items[4] = (ID_PLANKS, 1, 0)
-    craft3x3.items[7] = (280, 1, 0)  # Stick
+    craft3x3.items[7] = (ID_STICK, 1, 0)
     s1 = sess.predictions.track_item_stack("ui:33", 1, craft3x3.items[1])
     s2 = sess.predictions.track_item_stack("ui:36", 4, craft3x3.items[4])
     s3 = sess.predictions.track_item_stack("ui:39", 7, craft3x3.items[7])
@@ -122,20 +125,21 @@ def run_smoke_test():
         (ACTION_TAKE, 1, (CONTAINER_UI, UI_CREATED_OUTPUT_SLOT, 0), (CONTAINER_INVENTORY, 1, 0)),
     ]
     touched = sess.inv_manager.apply_request(103, craft_sword_req)
-    assert sess.inventory[1] == (268, 1, 0), f"Expected wooden sword (268), got {sess.inventory[1]}"
+    assert sess.inventory[1] == (ID_WOODEN_SWORD, 1, 0), f"Expected wooden sword ({ID_WOODEN_SWORD}), got {sess.inventory[1]}"
     print("[5] Successfully crafted Wooden Sword in 3x3 Workbench")
 
     sess.close_main_inventory(notify=False)
     assert sess.open_window is False
 
-    # 5. Test Creative Mode Item Creation
+    # 5. Test Creative Mode Item Creation (uses creativeNetId from CREATIVE_ITEMS)
     sess.gamemode_is_creative = lambda: True
+    diamond_sword_net_id = next(nid for nid, val in CREATIVE_ITEMS.items() if val[0] == 340)
     creative_req = [
-        (ACTION_CREATIVE_CREATE, 340, 1),  # Diamond sword (id 340)
+        (ACTION_CREATIVE_CREATE, diamond_sword_net_id, 1),
         (ACTION_TAKE, 1, (CONTAINER_UI, UI_CREATED_OUTPUT_SLOT, 0), (CONTAINER_INVENTORY, 2, 0)),
     ]
     sess.inv_manager.apply_request(104, creative_req)
-    assert sess.inventory[2] == (340, 1, 0), f"Expected diamond sword, got {sess.inventory[2]}"
+    assert sess.inventory[2][:3] == (340, 1, 0), f"Expected diamond sword (340), got {sess.inventory[2]}"
     print("[6] Successfully generated Diamond Sword via creative create action")
 
     # 6. Test Chest Storage & Drops
@@ -154,7 +158,7 @@ def run_smoke_test():
         (ACTION_TAKE, 1, (CONTAINER_INVENTORY, 2, sword_info.stack_id), (10, 0, 0)),
     ]
     sess.inv_manager.apply_request(105, chest_deposit_req)
-    assert srv.chests[chest_pos][0] == (340, 1, 0), "Diamond sword should be stored in chest slot 0"
+    assert srv.chests[chest_pos][0][:3] == (340, 1, 0), "Diamond sword should be stored in chest slot 0"
     assert sess.inventory[2] == ITEM_AIR, "Hotbar slot 2 should now be empty"
     print("[7] Successfully deposited Diamond Sword into Chest slot 0")
 
