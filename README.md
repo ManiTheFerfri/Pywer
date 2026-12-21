@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ManiTheFerfri/Pywer/actions/workflows/ci.yml"><img src="https://shieldcn.dev/github/actions/workflow/status/ManiTheFerfri/Pywer/ci.yml.svg?theme=violet&mode=dark&label=CI" alt="CI Status" /></a>
-  <img src="https://shieldcn.dev/badge/Python-3.10%2B.svg?theme=violet&mode=dark&logo=python" alt="Python 3.10+" />
-  <img src="https://shieldcn.dev/badge/Bedrock-1.21.50%20%7C%20766.svg?theme=violet&mode=dark" alt="Bedrock 1.21.50 | Protocol 766" />
-  <img src="https://shieldcn.dev/badge/Dependencies-Zero.svg?theme=violet&mode=dark" alt="Zero Dependencies" />
-  <a href="LICENSE"><img src="https://shieldcn.dev/github/license/ManiTheFerfri/Pywer.svg?theme=violet&mode=dark" alt="License" /></a>
+  <a href="https://github.com/ManiTheFerfri/Pywer/actions/workflows/ci.yml"><img src="https://shieldcn.dev/github/ci/ManiTheFerfri/Pywer.svg?theme=violet&mode=dark&workflow=ci.yml&branch=main&variant=outline" alt="CI Status" /></a>
+  <img src="https://shieldcn.dev/badge/Python-3.10%2B.svg?theme=violet&mode=dark&logo=python&variant=outline" alt="Python 3.10+" />
+  <img src="https://shieldcn.dev/badge/Bedrock-1.21.50%20%7C%20766.svg?theme=violet&mode=dark&variant=outline" alt="Bedrock 1.21.50 | Protocol 766" />
+  <img src="https://shieldcn.dev/badge/Dependencies-Zero.svg?theme=violet&mode=dark&variant=outline" alt="Zero Dependencies" />
+  <a href="LICENSE"><img src="https://shieldcn.dev/github/license/ManiTheFerfri/Pywer.svg?theme=violet&mode=dark&variant=outline" alt="License" /></a>
 </p>
 
 <p align="center">
@@ -225,10 +225,10 @@ Built with respect for [EXBYPIXEL/Pywer](https://github.com/EXBYPIXEL/Pywer) (`M
 <br>
 
 <p align="center">
-  <a href="https://github.com/ManiTheFerfri/Pywer"><img src="https://shieldcn.dev/badge/GitHub-Pywer.svg?theme=violet&mode=dark&logo=github" alt="GitHub" /></a>
-  <a href="https://github.com/ManiTheFerfri/Pywer/stargazers"><img src="https://shieldcn.dev/github/stars/ManiTheFerfri/Pywer.svg?theme=violet&mode=dark" alt="Stars" /></a>
-  <a href="https://github.com/ManiTheFerfri/Pywer/issues"><img src="https://shieldcn.dev/badge/Issues-Pywer.svg?theme=violet&mode=dark&logo=github" alt="Issues" /></a>
-  <a href="https://github.com/ManiTheFerfri/Pywer/releases"><img src="https://shieldcn.dev/badge/Releases-Latest.svg?theme=violet&mode=dark&logo=github" alt="Releases" /></a>
+  <a href="https://github.com/ManiTheFerfri/Pywer"><img src="https://shieldcn.dev/badge/GitHub-Pywer.svg?theme=violet&mode=dark&logo=github&variant=outline" alt="GitHub" /></a>
+  <a href="https://github.com/ManiTheFerfri/Pywer/stargazers"><img src="https://shieldcn.dev/github/stars/ManiTheFerfri/Pywer.svg?theme=violet&mode=dark&variant=outline" alt="Stars" /></a>
+  <a href="https://github.com/ManiTheFerfri/Pywer/issues"><img src="https://shieldcn.dev/badge/Issues-Pywer.svg?theme=violet&mode=dark&logo=github&variant=outline" alt="Issues" /></a>
+  <a href="https://github.com/ManiTheFerfri/Pywer/releases"><img src="https://shieldcn.dev/badge/Releases-Latest.svg?theme=violet&mode=dark&logo=github&variant=outline" alt="Releases" /></a>
 </p>
 
 <p align="center">
