@@ -25,6 +25,13 @@ cd Pywer
 python pywer.py
 ```
 
+Or install via PyPI *(available once the first `v*` release tag is published)*:
+
+```bash
+pip install Pywer-MC
+pywer
+```
+
 Open **Minecraft: Bedrock Edition `1.21.50`** and connect to UDP **`19132`**. Pywer auto-generates `server.properties` and `pywer.yml` on first launch (prefer `python -m pywer --help` to see CLI flags).
 
 <table width="100%">
