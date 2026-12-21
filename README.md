@@ -1,128 +1,100 @@
 <p align="center">
-  <img src="assets/pywer-banner.png" width="760" alt="Pywer — Pure-Python Minecraft Bedrock Server" />
+  <img src="assets/pywer-banner.png" width="800" alt="Pywer — Bedrock servers, stripped down to pure Python" />
 </p>
-
-<h1 align="center">Pywer</h1>
 
 <p align="center">
-  <b>A Minecraft: Bedrock Edition server written in pure Python — zero installs, zero bloat, runs anywhere</b>
+  <a href="https://github.com/ManiTheFerfri/Pywer/actions/workflows/ci.yml"><img src="https://shieldcn.dev/github/actions/workflow/status/ManiTheFerfri/Pywer/ci.yml.svg?theme=violet&mode=dark&label=CI" alt="CI Status" /></a>
+  <img src="https://shieldcn.dev/badge/Python-3.10%2B.svg?theme=violet&mode=dark&logo=python" alt="Python 3.10+" />
+  <img src="https://shieldcn.dev/badge/Bedrock-1.21.50%20%7C%20766.svg?theme=violet&mode=dark" alt="Bedrock 1.21.50 | Protocol 766" />
+  <img src="https://shieldcn.dev/badge/Dependencies-Zero.svg?theme=violet&mode=dark" alt="Zero Dependencies" />
+  <a href="LICENSE"><img src="https://shieldcn.dev/github/license/ManiTheFerfri/Pywer.svg?theme=violet&mode=dark" alt="License" /></a>
 </p>
+
 <p align="center">
-  Host a <b>Bedrock v1.21.50 (Protocol 766)</b> world on Windows, Linux, macOS, or right on your phone with <b>Termux / Pydroid 3</b>.
+  A lightweight <b>Minecraft: Bedrock Edition</b> server built strictly on the Python standard library.<br>
+  No <code>pip install</code>. No native extensions. Clone, run, and join on <b>v1.21.50</b> from any laptop, VPS, or Android phone.
 </p>
-
-<div align="center">
-
-  <a href="https://github.com/ManiTheFerfri/Pywer/actions/workflows/ci.yml"><img src="https://shieldcn.dev/github/actions/workflow/status/ManiTheFerfri/Pywer/ci.yml.svg?theme=emerald&mode=dark&label=CI" alt="CI Status" /></a>
-  <img src="https://shieldcn.dev/badge/Python-3.10%2B.svg?theme=emerald&mode=dark&logo=python" alt="Python 3.10+" />
-  <img src="https://shieldcn.dev/badge/Bedrock-1.21.50%20%7C%20766.svg?theme=emerald&mode=dark" alt="Bedrock 1.21.50 | Protocol 766" />
-  <img src="https://shieldcn.dev/badge/Dependencies-Zero.svg?theme=emerald&mode=dark" alt="Zero Dependencies" />
-  <a href="LICENSE"><img src="https://shieldcn.dev/github/license/ManiTheFerfri/Pywer.svg?theme=emerald&mode=dark" alt="License" /></a>
-
-</div>
 
 <br>
 
-## <img src="https://api.iconify.design/lucide/telescope.svg?color=%2310B981" width="20" height="20">&nbsp; The Problem
+## Start in ten seconds
 
-Spinning up a custom Minecraft Bedrock server for testing, learning, or plugins usually takes way more setup than it should.
+```bash
+git clone https://github.com/ManiTheFerfri/Pywer.git
+cd Pywer
+python pywer.py
+```
+
+Open **Minecraft: Bedrock Edition `1.21.50`** and connect to UDP **`19132`**. Pywer auto-generates `server.properties` and `pywer.yml` on first launch (prefer `python -m pywer --help` to see CLI flags).
 
 <table width="100%">
   <tr>
-    <td width="33%" valign="top" align="center">
+    <td width="50%" valign="top">
       <br>
-      <h3 align="center"><img src="https://api.iconify.design/lucide/package-x.svg?color=%2310B981" width="18" height="18">&nbsp; Heavy Toolchains</h3>
-      <p align="center">Most server software expects compiled runtimes, C/PHP extensions, or long package installs before you can boot a single test world.</p>
-      <br>
+      <b><img src="https://api.iconify.design/lucide/feather.svg?color=%23A78BFA" width="16" height="16">&nbsp; Zero external dependencies</b>
+      <p>Every socket, zlib frame, cipher, and tick loop uses Python 3.10+ stdlib only. Nothing to compile, nothing to break between upgrades.</p>
     </td>
-    <td width="33%" valign="top" align="center">
+    <td width="50%" valign="top">
       <br>
-      <h3 align="center"><img src="https://api.iconify.design/lucide/smartphone.svg?color=%2310B981" width="18" height="18">&nbsp; Platform Friction</h3>
-      <p align="center">Moving between Windows, Linux, macOS, and Android often means fighting native binaries, compiler flags, or broken dependencies.</p>
-      <br>
+      <b><img src="https://api.iconify.design/lucide/package-open.svg?color=%23A78BFA" width="16" height="16">&nbsp; In-memory <code>.pywer</code> plugins</b>
+      <p>Drop AST-checked zip archives into <code>plugins/</code>. They load straight into isolated virtual namespaces with zero disk extraction and clean unload.</p>
     </td>
-    <td width="33%" valign="top" align="center">
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <br>
-      <h3 align="center"><img src="https://api.iconify.design/lucide/blocks.svg?color=%2310B981" width="18" height="18">&nbsp; Hard to Hack On</h3>
-      <p align="center">Understanding RakNet, inventory sync, or writing a quick prototype plugin gets buried under huge multi-language codebases.</p>
+      <b><img src="https://api.iconify.design/lucide/box.svg?color=%23A78BFA" width="16" height="16">&nbsp; Real server internals</b>
+      <p>Background chunk workers, server-authoritative 36-slot inventory, 2&times;2 / 3&times;3 crafting, 32&sup3; spatial physics, projectiles, and basic mob AI.</p>
+    </td>
+    <td width="50%" valign="top">
       <br>
+      <b><img src="https://api.iconify.design/lucide/smartphone.svg?color=%23A78BFA" width="16" height="16">&nbsp; Desktop to pocket</b>
+      <p>CI-verified on Linux (Python <code>3.10</code>&ndash;<code>3.13</code>) and Windows (<code>3.12</code>), and runs cleanly on macOS and Android Termux / Pydroid 3.</p>
     </td>
   </tr>
 </table>
 
 <br>
 
-## <img src="https://api.iconify.design/lucide/cpu.svg?color=%2310B981" width="20" height="20">&nbsp; The Solution
-
-Pywer keeps the entire server **pure Python 3.10+ standard library** — no `pip install`, no native extensions, no build step. Clone it, run `python pywer.py`, and join on Bedrock `1.21.50`. Under the hood, you still get clean architecture: async chunk workers, server-authoritative inventory, spatial-grid physics, a 6-priority event bus, and in-memory `.pywer` plugins.
-
-### How it works
+## From packet to world
 
 <p align="center">
-  <img src="assets/pywer-architecture.png" width="760" alt="Pywer Architecture Diagram" />
+  <img src="assets/pywer-architecture.png" width="800" alt="Pywer packet-to-world pipeline" />
 </p>
 
-1. **Zero-setup boot:** On first launch, Pywer creates `server.properties` and `pywer.yml` with documented defaults and binds UDP `0.0.0.0:19132` immediately.
-2. **Pure-Python transport:** Handles RakNet discovery, handshakes, ACK/NACK reliability, zlib batching, and Bedrock `ECDH P-384 / AES-256-CTR` encryption using stdlib modules only.
-3. **20 TPS world & physics:** A tick-aligned loop drives background chunk workers, a `32³` spatial entity grid, ballistic projectiles, dropped items, and basic mob AI.
-4. **Server-authoritative play:** Validates movement, reach, breaking, 36-slot inventory actions, chests, and 2×2 / 3×3 crafting right on the server.
-5. **In-memory `.pywer` plugins:** Drop AST-checked `.pywer` zip packages into `plugins/` — Pywer loads them straight into virtual Python namespaces with zero disk extraction.
+Incoming Bedrock datagrams flow through RakNet framing, pure-Python `ECDH P-384 / AES-256-CTR` encryption, and zlib batching before hitting a **20 TPS** tick loop. Plugins attach underneath over a 6-priority, fault-isolated event bus — so a buggy handler won't knock the server down.
 
 <br>
 
-## <img src="https://api.iconify.design/lucide/shield-check.svg?color=%2310B981" width="20" height="20">&nbsp; Security & Trust Boundaries
+## At a glance
 
-Pywer is designed to be simple and hackable, so please understand its boundaries before opening a server to the public internet. Full details live in [SECURITY.md](SECURITY.md).
-
-| **Area** | **What to know** |
+| Area | Today in `main` |
 | :--- | :--- |
-| **Offline Auth Only** | Pywer does **not** verify Mojang/Xbox login chains. Direct player names and XUIDs are self-asserted. |
-| **WaterdogPE Proxy Mode** | `--proxy` trusts `Waterdog_IP` and `Waterdog_XUID` fields. Always bind to `127.0.0.1` or an isolated private interface behind your proxy. |
-| **Pure-Python Crypto** | `pywer/crypto/` implements `AES-256-CTR` and `P-384` solely for Bedrock wire compatibility — it is not constant-time. |
-| **Unsandboxed Plugins** | `.pywer` packages are syntax-checked only and run in-process with the server's OS permissions. Only install plugins you trust. |
+| **Game Target** | Minecraft: Bedrock Edition `1.21.50` · Protocol `766` |
+| **Networking** | RakNet UDP, ping/pong, ACK/NACK, `ECDH P-384` / `ES384` / `AES-256-CTR`, zlib batching |
+| **World & Entities** | Chunk streaming, async worker pool, persistence, `32³` grid, arrows/snowballs, items, zombies & cows |
+| **Inventory** | Server-authoritative 36-slot inventory, chests, double chests, 2×2 & 3×3 crafting, recipes |
+| **Extensibility** | `.pywer` packager (`tools/pywer_pack.py`), DFS dependency graph, `/` & `!` commands, tick/async scheduler |
+| **Next up** | Survival overhaul — furnaces, full vanilla recipes, hunger, XP orbs, effects, `/gamemode` / `/op` / `/deop` ([PR #2](https://github.com/ManiTheFerfri/Pywer/pull/2)) |
+
+> **Before exposing to the public internet:** Pywer runs in **offline mode** (no Mojang/Xbox login verification), its pure-Python crypto is **not constant-time**, and `.pywer` plugins run **unsandboxed** in-process. If you use `--proxy` behind WaterdogPE, always bind to `127.0.0.1` or a private interface. Read [SECURITY.md](SECURITY.md) first.
 
 <br>
 
-## <img src="https://api.iconify.design/lucide/layers.svg?color=%2310B981" width="20" height="20">&nbsp; Tech Stack
-
-Everything runs on plain **Python 3.10+** with zero external runtime packages.
-
-| **Layer** | **Technology** | **Role** |
-| :--- | :--- | :--- |
-| **Core Runtime** | <img src="https://skillicons.dev/icons?i=python" valign="middle" /> | Pure Python 3.10+ stdlib (`socket`, `select`, `zlib`, `hashlib`, `struct`, `importlib`, `concurrent.futures`). |
-| **Networking** | <img src="https://api.iconify.design/lucide/network.svg?color=%2310B981" width="32" height="32" valign="middle" /> | RakNet UDP transport, Bedrock `1.21.50` (protocol `766`), `ECDH P-384`, `ES384`, `AES-256-CTR`. |
-| **Plugin System** | <img src="https://api.iconify.design/lucide/puzzle.svg?color=%2310B981" width="32" height="32" valign="middle" /> | AST-validated `.pywer` archives loaded in-memory via `importlib.abc` with DFS dependency resolution. |
-| **Platforms** | <img src="https://skillicons.dev/icons?i=linux,windows,apple" valign="middle" /> | CI-tested on Ubuntu (`3.10`–`3.13`) and Windows (`3.12`); also runs on macOS and Android Termux / Pydroid 3. |
-
-<br>
-
-## <img src="https://api.iconify.design/lucide/rocket.svg?color=%2310B981" width="20" height="20">&nbsp; Getting Started
-
-1. **Clone the repo:**
-   ```bash
-   git clone https://github.com/ManiTheFerfri/Pywer.git
-   cd Pywer
-   ```
-2. **Start the server:**
-   ```bash
-   python pywer.py
-   ```
-   *(Or run `python -m pywer` — pass `--help` for flags, or edit `server.properties` and `pywer.yml`.)*
-3. **Connect:** Open **Minecraft: Bedrock Edition `1.21.50`** and connect to your host on UDP port **`19132`**.
+## Guides & Reference
 
 <details>
-<summary><b><img src="https://api.iconify.design/lucide/shield.svg?color=%2310B981" width="16" height="16">&nbsp; Run behind WaterdogPE</b></summary>
+<summary><b><img src="https://api.iconify.design/lucide/route.svg?color=%23A78BFA" width="15" height="15">&nbsp; Connect through WaterdogPE</b></summary>
 <br>
 
-Start Pywer bound to loopback with proxy mode enabled:
+Bind Pywer strictly to loopback when sitting behind a proxy:
 
 ```bash
 python -m pywer 19133 --proxy --bind 127.0.0.1 --no-encryption
 ```
 
-Example WaterdogPE `config.yml` entry:
-
 ```yaml
+# WaterdogPE config.yml
 servers:
   pywer:
     address: 127.0.0.1:19133
@@ -130,15 +102,13 @@ online_mode: false
 use_login_extras: false
 ```
 
-Supported environment overrides: `PYWER_CONFIG_DIR`, `PYWER_BIND`, `PYWER_PROXY=1`, `PYWER_ENCRYPTION=0`.
+Environment overrides: `PYWER_CONFIG_DIR`, `PYWER_BIND`, `PYWER_PROXY=1`, `PYWER_ENCRYPTION=0`.
 
 </details>
 
 <details>
-<summary><b><img src="https://api.iconify.design/lucide/puzzle.svg?color=%2310B981" width="16" height="16">&nbsp; Write & package a .pywer plugin</b></summary>
+<summary><b><img src="https://api.iconify.design/lucide/puzzle.svg?color=%23A78BFA" width="15" height="15">&nbsp; Build a <code>.pywer</code> plugin</b></summary>
 <br>
-
-Create a folder with `plugin.json` and `main.py`:
 
 ```text
 MyPlugin/
@@ -167,7 +137,7 @@ from pywer.plugin.base import PluginBase
 
 class PingCommand(Command):
     def __init__(self):
-        super().__init__(name="ping", description="Responds with pong", usage="/ping", aliases=["p"])
+        super().__init__(name="ping", description="Replies with pong", usage="/ping", aliases=["p"])
 
     def execute(self, sender: CommandSender, args: list) -> bool:
         sender.send_message("§aPong!")
@@ -185,48 +155,38 @@ class MyPlugin(PluginBase, Listener):
             event.player.chat_to(f"§eWelcome, {event.player.name}!")
 ```
 
-Package it into a `.pywer` archive and drop it into `plugins/`:
+Pack and drop into `plugins/`:
 
 ```bash
 python tools/pywer_pack.py MyPlugin -o plugins/MyPlugin.pywer
 ```
 
-See [`examples/sample_plugin/`](examples/sample_plugin/) for a full working example.
+See [`examples/sample_plugin/`](examples/sample_plugin/) for a full working plugin.
 
 </details>
 
 <details>
-<summary><b><img src="https://api.iconify.design/lucide/terminal.svg?color=%2310B981" width="16" height="16">&nbsp; Built-in commands</b></summary>
+<summary><b><img src="https://api.iconify.design/lucide/terminal.svg?color=%23A78BFA" width="15" height="15">&nbsp; Built-in commands</b></summary>
 <br>
 
-Supports both `/` and `!` prefixes for player and console senders:
+Works with both `/` and `!` prefixes in-game and from the console:
 
-| Command | Aliases | Description |
+| Command | Aliases | What it does |
 | :--- | :--- | :--- |
 | `/help [page]` | `/?` | Lists registered server and plugin commands |
-| `/plugins` | `/pl` | Displays loaded and active plugins |
-| `/version` | `/ver`, `/about` | Shows Pywer version and Bedrock protocol info |
-| `/pos` | — | Prints position, yaw, pitch, ground state, and fall distance |
-| `/tp <x> <y> <z>` | `/teleport` | Teleports to relative (`~`) or absolute coordinates |
-| `/give <item> [n] [slot]` | — | Gives an item stack to your inventory |
-| `/setblock <x> <y> <z> <block>` | — | Sets a block at coordinates (supports `~`) |
-| `/inv` · `/blocks` · `/items` · `/tools` | — | Inspect inventory, registries, or grab starter wooden tools |
+| `/plugins` | `/pl` | Shows loaded plugins |
+| `/version` | `/ver`, `/about` | Prints Pywer version and protocol info |
+| `/pos` | — | Position, rotation, ground state, and fall distance |
+| `/tp <x> <y> <z>` | `/teleport` | Teleports to absolute or relative (`~`) coordinates |
+| `/give <item> [n] [slot]` | — | Adds an item stack to your inventory |
+| `/setblock <x> <y> <z> <block>` | — | Places a block at coordinates (supports `~`) |
+| `/inv` · `/blocks` · `/items` · `/tools` | — | Inspect inventory, registries, or grab wooden tools |
 
 </details>
 
 <details>
-<summary><b><img src="https://api.iconify.design/lucide/folder-tree.svg?color=%2310B981" width="16" height="16">&nbsp; Project layout & verification</b></summary>
+<summary><b><img src="https://api.iconify.design/lucide/folder-git-2.svg?color=%23A78BFA" width="15" height="15">&nbsp; Explore the codebase & run tests</b></summary>
 <br>
-
-| Path | Purpose |
-| :--- | :--- |
-| `pywer/server/`, `pywer/net/`, `pywer/crypto/` | Main UDP loop, 20 TPS tick pacing, RakNet helpers, pure-Python encryption |
-| `pywer/protocol/`, `pywer/packets/`, `pywer/data/` | Protocol 766 codecs, packet builders, and `BedrockData` item table |
-| `pywer/player/`, `pywer/world/`, `pywer/entity/` | Sessions, movement, inventory, crafting, chunks, terrain, physics, mobs |
-| `pywer/event/`, `pywer/command/`, `pywer/plugin/`, `pywer/scheduler/` | 6-priority event bus, commands, virtual `.pywer` loader, task scheduler |
-| `tools/`, `tests/`, `examples/` | Packager CLI, smoke tests, 315+ unit tests, sample plugin |
-
-Run the full verification suite locally:
 
 ```bash
 python -m compileall -q pywer tests tools examples
@@ -238,49 +198,39 @@ python tools/smoke_test_load.py
 python tools/pywer_pack.py examples/sample_plugin -o /tmp/SamplePlugin.pywer
 ```
 
+| Path | Responsibility |
+| :--- | :--- |
+| `pywer/server/`, `pywer/net/`, `pywer/crypto/` | UDP server loop, 20 TPS pacing, RakNet, pure-Python crypto |
+| `pywer/protocol/`, `pywer/packets/`, `pywer/data/` | Protocol 766 codecs, packet builders, `BedrockData` item table |
+| `pywer/player/`, `pywer/world/`, `pywer/entity/` | Sessions, movement, inventory, crafting, chunks, physics, mobs |
+| `pywer/event/`, `pywer/command/`, `pywer/plugin/`, `pywer/scheduler/` | Event bus, commands, virtual `.pywer` loader, scheduler |
+| `tools/`, `tests/`, `examples/` | Packager CLI, smoke tests, 315+ unit tests, sample plugin |
+
 </details>
 
 <br>
 
-## <img src="https://api.iconify.design/lucide/map.svg?color=%2310B981" width="20" height="20">&nbsp; Roadmap
+## Credits & Project Docs
 
-- [x] **Pure-Python networking & crypto:** RakNet UDP, ping/pong, ACK/NACK, `ECDH P-384 / AES-256-CTR`, zlib batching
-- [x] **World & chunk pipeline:** Palettes, terrain generation, persistence, and background chunk workers
-- [x] **Inventory, containers & crafting:** 36-slot inventory, chests, workbenches, and shaped/shapeless recipes
-- [x] **Entity physics:** `32³` spatial grid, raycasting, AABB collisions, projectiles, dropped items, zombies & cows
-- [x] **Extensible plugin platform:** 6-priority events, commands, 20 TPS scheduler, and in-memory `.pywer` packages
-- [ ] **Survival parity expansion:** Furnaces, full vanilla recipe data, hunger, XP orbs, status effects, and `/gamemode` / `/op` / `/deop` *(tracked in [#2](https://github.com/ManiTheFerfri/Pywer/pull/2))*
-- [ ] **Protocol & reliability hardening:** Expanded regression tests, cleaner default debug configs, and broader block/mob coverage
+Built with respect for [EXBYPIXEL/Pywer](https://github.com/EXBYPIXEL/Pywer) (`MIT` baseline), [pmmp/PocketMine-MP](https://github.com/pmmp/PocketMine-MP) & [pmmp/BedrockProtocol](https://github.com/pmmp/BedrockProtocol) (`LGPL-3.0`), [pmmp/BedrockData](https://github.com/pmmp/BedrockData) (`CC0-1.0`), [df-mc/dragonfly](https://github.com/df-mc/dragonfly) (`MIT`), and [CloudburstMC/Protocol](https://github.com/CloudburstMC/Protocol) (`Apache-2.0`).
 
-<br>
-
-## <img src="https://api.iconify.design/lucide/heart-handshake.svg?color=%2310B981" width="20" height="20">&nbsp; Acknowledgements & Governance
-
-Pywer builds on the open-source Bedrock community:
-- [EXBYPIXEL/Pywer](https://github.com/EXBYPIXEL/Pywer) — original MIT-licensed Pywer codebase
-- [pmmp/PocketMine-MP](https://github.com/pmmp/PocketMine-MP) & [pmmp/BedrockProtocol](https://github.com/pmmp/BedrockProtocol) — protocol and gameplay references (`LGPL-3.0`)
-- [pmmp/BedrockData](https://github.com/pmmp/BedrockData) — item registry data (`CC0-1.0`)
-- [df-mc/dragonfly](https://github.com/df-mc/dragonfly) & [CloudburstMC/Protocol](https://github.com/CloudburstMC/Protocol) — FNV-1a block state hash convention
-
-| Scope | Document |
+| Topic | File |
 | :--- | :--- |
-| Original code, docs, workflows & tooling | [Apache License 2.0](LICENSE) |
-| Name, logos & Mojang non-affiliation | [TRADEMARKS.md](TRADEMARKS.md) |
-| Upstream baseline & third-party licenses | [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [`licenses/`](licenses/) |
-| Contributing, DCO (`Signed-off-by`) & SPDX headers | [CONTRIBUTING.md](CONTRIBUTING.md) · [AGENTS.md](AGENTS.md) |
-| Vulnerability disclosure & community | [SECURITY.md](SECURITY.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
+| License & original contributions | [LICENSE](LICENSE) (Apache-2.0) |
+| Third-party attribution & bundled texts | [NOTICE](NOTICE) · [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) · [`licenses/`](licenses/) |
+| Brand, logos & Mojang non-affiliation | [TRADEMARKS.md](TRADEMARKS.md) |
+| Security boundaries & private reporting | [SECURITY.md](SECURITY.md) |
+| Contributing, DCO & AI agent guide | [CONTRIBUTING.md](CONTRIBUTING.md) · [AGENTS.md](AGENTS.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 
 <br>
-
-<div align="center">
-
-<a href="https://github.com/ManiTheFerfri/Pywer"><img src="https://shieldcn.dev/badge/GitHub-Pywer.svg?theme=emerald&mode=dark&logo=github" alt="GitHub" /></a>
-<a href="https://github.com/ManiTheFerfri/Pywer/stargazers"><img src="https://shieldcn.dev/github/stars/ManiTheFerfri/Pywer.svg?theme=emerald&mode=dark" alt="Stars" /></a>
-<a href="https://github.com/ManiTheFerfri/Pywer/releases"><img src="https://shieldcn.dev/badge/Releases-Latest.svg?theme=emerald&mode=dark&logo=github" alt="Releases" /></a>
-<a href="https://github.com/ManiTheFerfri/Pywer/issues"><img src="https://shieldcn.dev/badge/Issues-Pywer.svg?theme=emerald&mode=dark&logo=github" alt="Issues" /></a>
-
-</div>
 
 <p align="center">
-  <sub>Made with &nbsp;<sub><img src="https://api.iconify.design/lucide/heart.svg?color=%2310B981" width="14" height="14"></sub>&nbsp; by ManiTheFerfri · Not affiliated with Mojang AB or Microsoft</sub>
+  <a href="https://github.com/ManiTheFerfri/Pywer"><img src="https://shieldcn.dev/badge/GitHub-Pywer.svg?theme=violet&mode=dark&logo=github" alt="GitHub" /></a>
+  <a href="https://github.com/ManiTheFerfri/Pywer/stargazers"><img src="https://shieldcn.dev/github/stars/ManiTheFerfri/Pywer.svg?theme=violet&mode=dark" alt="Stars" /></a>
+  <a href="https://github.com/ManiTheFerfri/Pywer/issues"><img src="https://shieldcn.dev/badge/Issues-Pywer.svg?theme=violet&mode=dark&logo=github" alt="Issues" /></a>
+  <a href="https://github.com/ManiTheFerfri/Pywer/releases"><img src="https://shieldcn.dev/badge/Releases-Latest.svg?theme=violet&mode=dark&logo=github" alt="Releases" /></a>
+</p>
+
+<p align="center">
+  <sub>Maintained by <a href="https://github.com/ManiTheFerfri">ManiTheFerfri</a> &middot; Not affiliated with Mojang AB or Microsoft</sub>
 </p>
