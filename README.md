@@ -67,6 +67,7 @@ Or run as a module:
 
 ```bash
 python -m pywer
+# pass --help to list all flags and defaults
 ```
 
 By default, Pywer writes/reads `server.properties` and `pywer.yml` (override directory with `PYWER_CONFIG_DIR`) and listens on `0.0.0.0:19132` (UDP) for Bedrock `1.21.50` (protocol `766`) clients.
