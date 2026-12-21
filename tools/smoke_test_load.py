@@ -1,7 +1,13 @@
 """Verification script for testing server tick pacing and async chunk generation load."""
 
+import sys
 import time
+from pathlib import Path
 from unittest.mock import MagicMock
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 from pywer.player.session import Session
 from pywer.server.server import Server, TICK_INTERVAL

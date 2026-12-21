@@ -1,7 +1,12 @@
 """End-to-end smoke test for crafting, creative create, workbenches, and chests."""
 
 import sys
+from pathlib import Path
 from unittest.mock import MagicMock
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 from pywer.player.session import Session
 from pywer.server.server import Server

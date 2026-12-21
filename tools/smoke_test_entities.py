@@ -10,7 +10,12 @@ Verifies:
 """
 
 import sys
+from pathlib import Path
 from unittest.mock import MagicMock
+
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
 
 from pywer.server.server import Server
 from pywer.player.session import Session
