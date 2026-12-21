@@ -136,12 +136,17 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover tests/ -v
 
-      - name: Run smoke tests
-        run: |
-          python tools/smoke_test_plugins.py
-          python tools/smoke_test_entities.py
-          python tools/smoke_test_inventory.py
-          python tools/smoke_test_load.py
+      - name: Smoke test (plugins)
+        run: python tools/smoke_test_plugins.py
+
+      - name: Smoke test (entities)
+        run: python tools/smoke_test_entities.py
+
+      - name: Smoke test (inventory)
+        run: python tools/smoke_test_inventory.py
+
+      - name: Smoke test (load)
+        run: python tools/smoke_test_load.py
 
       - name: Verify .pywer plugin packaging
         run: |
