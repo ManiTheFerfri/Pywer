@@ -1,15 +1,22 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pywer"
+name = "Pywer-MC"
 version = "0.9.1.dev0"
 description = "Pure-Python Minecraft: Bedrock Edition 1.21.50 (protocol 766) server with zero external runtime dependencies"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = [
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_LICENSES.md",
+    "TRADEMARKS.md",
+    "licenses/*.txt",
+]
 authors = [
     { name = "EXBY" },
     { name = "ManiTheFerfri" },
@@ -21,7 +28,6 @@ keywords = ["minecraft", "bedrock", "server", "pure-python", "raknet", "protocol
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
@@ -44,3 +50,10 @@ pywer = "pywer.server.main:main"
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["pywer*"]
+
+[tool.setuptools.package-data]
+pywer = [
+    "data/*.bin",
+    "data/*.nbt",
+    "data/recipes/*.json",
+]

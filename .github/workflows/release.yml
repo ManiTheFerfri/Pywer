@@ -11,7 +11,12 @@ on:
         required: false
         type: string
       prerelease:
-        description: Mark release as pre-release
+        description: Mark GitHub Release as pre-release
+        required: false
+        default: true
+        type: boolean
+      publish_pypi:
+        description: Publish wheel and sdist to PyPI (Pywer-MC via Trusted Publishing)
         required: false
         default: true
         type: boolean
@@ -80,7 +85,8 @@ jobs:
         env:
           TAG_NAME: ${{ steps.meta.outputs.tag_name }}
         run: |
-          python -m build --outdir dist
+          python -m build --outdir dist/pypi
+          cp dist/pypi/*.whl dist/pypi/*.tar.gz dist/
           python tools/pywer_pack.py examples/sample_plugin -o dist/SamplePlugin.pywer
           python - <<'PY'
           import hashlib
@@ -115,6 +121,11 @@ jobs:
               f"## Pywer {tag}\n\n"
               "Pure-Python Minecraft: Bedrock Edition 1.21.50 (protocol 766) server "
               "with zero external runtime dependencies.\n\n"
+              "### Install\n"
+              "```bash\n"
+              "pip install Pywer-MC\n"
+              "pywer\n"
+              "```\n\n"
               "### Included Assets\n"
               "- Python wheel (`.whl`) and source distribution (`.tar.gz`)\n"
               "- `SamplePlugin.pywer` reference plugin archive\n"
@@ -127,12 +138,24 @@ jobs:
           print("\n".join(checksum_lines))
           PY
 
-      - name: Upload release artifacts
+      - name: Upload Python distributions for PyPI
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pywer-python-dist
+          retention-days: 7
+          path: dist/pypi/
+
+      - name: Upload GitHub Release artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pywer-release-dist
           retention-days: 7
-          path: dist/
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SamplePlugin.pywer
+            dist/SHA256SUMS.txt
+            dist/release-notes.md
 
   publish:
     name: Publish GitHub Release
@@ -160,3 +183,27 @@ jobs:
             dist/*.tar.gz
             dist/SamplePlugin.pywer
             dist/SHA256SUMS.txt
+
+  publish-pypi:
+    name: Publish to PyPI (Pywer-MC)
+    runs-on: ubuntu-24.04
+    needs: build
+    if: github.event_name != 'workflow_dispatch' || inputs.publish_pypi
+    environment:
+      name: pypi
+      url: https://pypi.org/p/pywer-mc
+    permissions:
+      id-token: write
+    timeout-minutes: 10
+    steps:
+      - name: Download Python distributions
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pywer-python-dist
+          path: pypi-dist/
+
+      - name: Publish distributions via PyPI Trusted Publishing (OIDC)
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: pypi-dist/
+          verify-metadata: true

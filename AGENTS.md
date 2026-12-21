@@ -209,8 +209,9 @@ Stop and report clearly instead of bypassing if:
   - `policy`: pure-stdlib AST gate, governance/license file check, workflow SHA-pin & `${{` check
   - `test`: matrix across Python `3.10`, `3.11`, `3.12`, `3.13` (`ubuntu-24.04`) + Python `3.12` (`windows-latest`) running `compileall`, `unittest`, all 4 smoke tests, and `pywer_pack.py`
 - **`.github/workflows/release.yml`** (`push` on tags `v*`, `workflow_dispatch`):
-  - `build` (`contents: read`): verifies tag matches version when desired, runs tests, builds sdist + wheel + `SamplePlugin.pywer` + `licenses` compliance archive + `SHA256SUMS.txt`
+  - `build` (`contents: read`): runs tests, builds sdist + wheel (`Pywer-MC`) into `dist/pypi/`, plus `SamplePlugin.pywer`, `licenses` compliance archive, and `SHA256SUMS.txt`
   - `publish` (`contents: write`): uploads release artifacts to GitHub Releases
+  - `publish-pypi` (`id-token: write`, GitHub Environment `pypi`): publishes `pywer-python-dist` (`Pywer-MC`) to PyPI via OIDC Trusted Publishing (`pypa/gh-action-pypi-publish`, zero stored API tokens)
 
 ### Pre-PR Checklist for AI Agents
 - [ ] Read every modified file in full before editing.
