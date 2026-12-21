@@ -98,7 +98,8 @@ Defined in `pywer/config.py`:
 | `tools/` | `pywer_pack.py` (`.pywer` packager CLI), `smoke_test_{plugins,entities,inventory,load}.py`, `concat_codebase.py` |
 | `tests/` | `unittest` suite covering networking, crypto, config, world, workers, inventory, entities, commands, events, plugins |
 | `examples/sample_plugin/` | Reference plugin source packaged into `plugins/SamplePlugin.pywer` |
-| `docs/` | Logos (`logo.png` dark bg, `file_00000000e384820a930746c2663502fb.png` light bg) and design specs/plans |
+| `assets/` | README visual assets (`pywer-logo.png`, `pywer-banner.png`, `pywer-architecture.png`) |
+| `docs/` | Legacy logos (`logo.png`, `file_00000000e384820a930746c2663502fb.png`) and design specs/plans |
 | `licenses/` | Preserved upstream & third-party license texts (`pywer-upstream-MIT.txt`, `LGPL-3.0.txt`, `GPL-3.0.txt`, `CC0-1.0.txt`, `dragonfly-MIT.txt`) |
 
 ---
@@ -141,7 +142,7 @@ Defined in `pywer/config.py`:
 ## 7. Hard-Won Gotchas & Codebase Facts
 
 - **Entrypoint name:** Use `python pywer.py` or `python -m pywer`. Old README text previously mentioned `python run.py`, which does not exist in this repo.
-- **Logo variants:** `docs/logo.png` has a dark background; `docs/file_00000000e384820a930746c2663502fb.png` has a light background. `README.md` uses `<picture>` with `prefers-color-scheme` to serve the right variant automatically.
+- **Logo & banner assets:** Current README visuals live in `assets/` (`pywer-logo.png`, `pywer-banner.png`, `pywer-architecture.png`). Earlier logo variants remain in `docs/` for historical continuity.
 - **Version string mismatch to be aware of:** `pywer/__init__.py` reports `"0.9.1dev"`, `pyproject.toml` reports `"0.9.1.dev0"`, and upstream carried an extra tag `v0.9.8-dev` pointing to the same commit as `v0.9.1-dev` (`33227e6`). Check `pywer/__init__.py`, `pyproject.toml`, and `server.properties` when bumping versions.
 - **Plugin API version parsing:** `pywer/plugin/base.py` defines `PLUGIN_API_VERSION = "1.0"`; `api_version_supported()` compares `(major, minor)` tuples, so `"1.0"` and `"1.0.0"` behave identically on major/minor checks.
 - **Config import side effect:** Importing `pywer.config` reads `server.properties` and `pywer.yml` from `PYWER_CONFIG_DIR` (or the current working directory). Keep tests isolated from stray files in the repo root.

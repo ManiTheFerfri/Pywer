@@ -4,7 +4,7 @@ The **Apache License 2.0** in [LICENSE](LICENSE) grants broad rights (including 
 
 ## What This Covers
 - The **Pywer** project name (as used for this repository's official releases and branding)
-- The Pywer logo and wordmark assets in `docs/`
+- The Pywer logo, banner, diagram, and branding assets in `assets/` and `docs/`
 - Official `ManiTheFerfri/Pywer` release channels and package identity
 
 ## Permitted Uses (No Prior Permission Needed)
