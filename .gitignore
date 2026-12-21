@@ -1,6 +1,38 @@
+# Upstream/local scratch & runtime artifacts
 reference/
-__pycache__/
-*.pyc
 world_data/
 plugins/data/
 pywer.txt
+*.log
+
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets & local config
+.env*
+*.pem
+*.key
+
+# Editors & OS metadata
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

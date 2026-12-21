@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a crash, protocol mismatch, gameplay bug, or plugin error in Pywer
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue! Please fill in the details below so we can reproduce and fix it quickly.
+  - type: input
+    id: pywer_version
+    attributes:
+      label: Pywer Version / Commit SHA
+      description: Output of `/version`, `pywer.__version__`, or `git rev-parse --short HEAD`
+      placeholder: "0.9.1dev (3ed9ef7)"
+    validations:
+      required: true
+  - type: input
+    id: python_platform
+    attributes:
+      label: Python Version & Platform
+      description: e.g. Python 3.12 / Ubuntu 24.04, Python 3.13 / Windows 11, or Termux on Android 14
+      placeholder: "Python 3.12 / Windows 11"
+    validations:
+      required: true
+  - type: input
+    id: bedrock_version
+    attributes:
+      label: Minecraft Bedrock Client Version
+      description: Pywer targets v1.21.50 (protocol 766)
+      placeholder: "1.21.50 (protocol 766)"
+  - type: dropdown
+    id: run_mode
+    attributes:
+      label: Server Mode
+      options:
+        - Direct (encryption on)
+        - Behind WaterdogPE proxy (--proxy, encryption off)
+        - Behind WaterdogPE proxy (--proxy, encryption on)
+        - Unit / Smoke test or CLI tool
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Start Pywer with `python pywer.py`
+        2. Connect with ...
+        3. Observe ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console Logs / Traceback
+      description: Paste relevant server output or traceback (remove any private IPs/secrets first).
+      render: text

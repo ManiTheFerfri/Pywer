@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/ManiTheFerfri/Pywer/security/advisories/new
+    about: Please report security issues privately through GitHub Security Advisories instead of public issues.
+  - name: Documentation & Architecture
+    url: https://github.com/ManiTheFerfri/Pywer#readme
+    about: Check setup, supported Bedrock protocol (766 / v1.21.50), proxy mode, and plugin development docs.
+  - name: Contributing Guide
+    url: https://github.com/ManiTheFerfri/Pywer/blob/main/CONTRIBUTING.md
+    about: Review verification commands, DCO sign-off, SPDX headers, and the zero-dependency policy.

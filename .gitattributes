@@ -1,0 +1,16 @@
+* text=auto
+
+# Keep line endings consistent across Windows, Linux, macOS, and Termux
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+*.properties text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+
+# Binary assets
+*.png binary
+*.pywer binary

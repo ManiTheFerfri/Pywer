@@ -1,0 +1,162 @@
+name: Pywer Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag name (defaults to git ref name)
+        required: false
+        type: string
+      prerelease:
+        description: Mark release as pre-release
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Distribution & Compliance Assets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      tag_name: ${{ steps.meta.outputs.tag_name }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Resolve release metadata
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          tag = (os.environ.get("INPUT_TAG") or os.environ["REF_NAME"]).strip()
+          if not re.match(r"^v[0-9A-Za-z._-]+$", tag):
+              raise SystemExit(f"Invalid release tag: {tag!r}")
+
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+              prerelease = os.environ.get("INPUT_PRERELEASE", "true").lower() == "true"
+          else:
+              prerelease = bool(re.search(r"(dev|alpha|beta|rc)", tag, re.IGNORECASE))
+
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as fh:
+              fh.write(f"tag_name={tag}\n")
+              fh.write(f"prerelease={'true' if prerelease else 'false'}\n")
+          print(f"Release tag={tag} prerelease={prerelease}")
+          PY
+
+      - name: Verify unit tests and smoke tests
+        run: |
+          python -m compileall -q pywer tests tools examples
+          python -m unittest discover tests/ -v
+          python tools/smoke_test_plugins.py
+          python tools/smoke_test_entities.py
+          python tools/smoke_test_inventory.py
+          python tools/smoke_test_load.py
+
+      - name: Install build frontend
+        run: python -m pip install --upgrade build
+
+      - name: Build sdist, wheel, SamplePlugin.pywer, license bundle, and SHA256SUMS
+        env:
+          TAG_NAME: ${{ steps.meta.outputs.tag_name }}
+        run: |
+          python -m build --outdir dist
+          python tools/pywer_pack.py examples/sample_plugin -o dist/SamplePlugin.pywer
+          python - <<'PY'
+          import hashlib
+          import os
+          import tarfile
+          from pathlib import Path
+
+          tag = os.environ["TAG_NAME"]
+          dist = Path("dist")
+
+          bundle_name = f"pywer-{tag}-licenses.tar.gz"
+          license_files = [
+              Path("LICENSE"),
+              Path("NOTICE"),
+              Path("THIRD_PARTY_LICENSES.md"),
+              Path("TRADEMARKS.md"),
+              *sorted(Path("licenses").glob("*")),
+          ]
+          with tarfile.open(dist / bundle_name, "w:gz") as tf:
+              for path in license_files:
+                  if path.is_file():
+                      tf.add(path, arcname=str(path))
+
+          checksum_lines = []
+          for path in sorted(dist.iterdir()):
+              if path.is_file() and path.name != "SHA256SUMS.txt":
+                  digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                  checksum_lines.append(f"{digest}  {path.name}")
+          (dist / "SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
+
+          notes = (
+              f"## Pywer {tag}\n\n"
+              "Pure-Python Minecraft: Bedrock Edition 1.21.50 (protocol 766) server "
+              "with zero external runtime dependencies.\n\n"
+              "### Included Assets\n"
+              "- Python wheel (`.whl`) and source distribution (`.tar.gz`)\n"
+              "- `SamplePlugin.pywer` reference plugin archive\n"
+              f"- `{bundle_name}` (`LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.md`, `TRADEMARKS.md`, and `licenses/`)\n"
+              "- `SHA256SUMS.txt` artifact checksums\n\n"
+              "> Note: Review `SECURITY.md` before exposing a server to untrusted networks "
+              "(Pywer runs in offline mode and `.pywer` plugins are unsandboxed).\n"
+          )
+          (dist / "release-notes.md").write_text(notes, encoding="utf-8")
+          print("\n".join(checksum_lines))
+          PY
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pywer-release-dist
+          retention-days: 7
+          path: dist/
+
+  publish:
+    name: Publish GitHub Release
+    runs-on: ubuntu-24.04
+    needs: build
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pywer-release-dist
+          path: dist/
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        with:
+          tag_name: ${{ needs.build.outputs.tag_name }}
+          name: Pywer ${{ needs.build.outputs.tag_name }}
+          body_path: dist/release-notes.md
+          prerelease: ${{ needs.build.outputs.prerelease == 'true' }}
+          files: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SamplePlugin.pywer
+            dist/SHA256SUMS.txt

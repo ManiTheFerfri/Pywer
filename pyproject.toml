@@ -5,24 +5,38 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pywer"
 version = "0.9.1.dev0"
-description = "Pure Python standard library Minecraft Bedrock 1.21.50 (protocol 766) server"
+description = "Pure-Python Minecraft: Bedrock Edition 1.21.50 (protocol 766) server with zero external runtime dependencies"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+dependencies = []
+license = { text = "Apache-2.0" }
 authors = [
     { name = "EXBY" },
     { name = "ManiTheFerfri" },
 ]
-keywords = ["minecraft", "bedrock", "server", "pure-python", "raknet"]
+maintainers = [
+    { name = "ManiTheFerfri" },
+]
+keywords = ["minecraft", "bedrock", "server", "pure-python", "raknet", "protocol-766", "plugins"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment",
+    "Topic :: Internet",
 ]
+
+[project.urls]
+Homepage = "https://github.com/ManiTheFerfri/Pywer"
+Repository = "https://github.com/ManiTheFerfri/Pywer"
+Issues = "https://github.com/ManiTheFerfri/Pywer/issues"
+Security = "https://github.com/ManiTheFerfri/Pywer/security/advisories"
 
 [project.scripts]
 pywer = "pywer.server.main:main"

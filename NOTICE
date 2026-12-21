@@ -1,0 +1,75 @@
+Pywer
+Copyright 2026 Mani Keikhosravi
+
+Original contributions authored for ManiTheFerfri/Pywer (including new source
+code, documentation, workflows, templates, and tooling) are licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+This repository incorporates, derives from, or references third-party software
+and protocol data under their respective license terms. See
+THIRD_PARTY_LICENSES.md for the full inventory and licenses/ for bundled
+license texts.
+
+-------------------------------------------------------------------------------
+1. EXBYPIXEL/Pywer (MIT License)
+-------------------------------------------------------------------------------
+This repository was initialized from EXBYPIXEL/Pywer
+(https://github.com/EXBYPIXEL/Pywer, commit
+3ed9ef77f75e8cacdb56914852aacc431f619dde), originally licensed under the MIT
+License (verbatim upstream LICENSE, git blob
+2ae4b6b3f6183d2cf8d2d484fe00198590f7b321):
+  Copyright (c) 2026 Pywer Contributors
+Full text: licenses/pywer-upstream-MIT.txt
+
+-------------------------------------------------------------------------------
+2. pmmp/PocketMine-MP (LGPL-3.0)
+-------------------------------------------------------------------------------
+Several server, player, inventory, packet, and world modules in this codebase
+port, mirror, or reimplement algorithms, constants, and protocol behavior from
+PocketMine-MP (https://github.com/pmmp/PocketMine-MP, v5.22.0 / v5.23.3),
+licensed under the GNU Lesser General Public License v3.0 (LGPL-3.0):
+  - pywer/player/movement.py (explicitly noted as a PocketMine-MP 5.22.0 port)
+  - pywer/player/containers.py, pywer/player/inventory.py,
+    pywer/player/inventory_manager.py, pywer/player/prediction.py,
+    pywer/player/session.py
+  - pywer/packets/abilities.py, pywer/packets/entity.py
+  - pywer/world/blocks.py, pywer/server/server.py
+  - pywer/protocol/inventory.py (PocketMine 5.22 / BedrockProtocol 35.0.3 subset)
+
+Ported or derived PocketMine-MP portions remain subject to LGPL-3.0 terms
+(including preserving this notice and providing the applicable source code).
+Full license texts: licenses/LGPL-3.0.txt and licenses/GPL-3.0.txt
+
+-------------------------------------------------------------------------------
+3. pmmp/BedrockProtocol (LGPL-3.0)
+-------------------------------------------------------------------------------
+Packet identifiers/names and inventory protocol structures reference
+pmmp/BedrockProtocol (https://github.com/pmmp/BedrockProtocol, v35.0.3 /
+Minecraft Bedrock 1.21.50, protocol 766), licensed under LGPL-3.0:
+  - pywer/protocol/names.py
+  - pywer/protocol/inventory.py
+Full license texts: licenses/LGPL-3.0.txt and licenses/GPL-3.0.txt
+
+-------------------------------------------------------------------------------
+4. pmmp/BedrockData (CC0-1.0)
+-------------------------------------------------------------------------------
+pywer/data/item_table.py is generated from required_item_list.json in
+pmmp/BedrockData (https://github.com/pmmp/BedrockData,
+2.15.0+bedrock-1.21.50), dedicated to the public domain under CC0-1.0.
+Full text: licenses/CC0-1.0.txt
+
+-------------------------------------------------------------------------------
+5. Algorithm & Interoperability References
+-------------------------------------------------------------------------------
+- FNV-1a network block state hash algorithm (pywer/util/nbt.py): matches the
+  convention documented by df-mc/dragonfly (MIT, licenses/dragonfly-MIT.txt)
+  and CloudburstMC/Protocol (Apache-2.0, same license as LICENSE).
+- WaterdogPE (https://github.com/WaterdogPE/WaterdogPE): interoperability only
+  for optional proxy login fields (Waterdog_IP, Waterdog_XUID). No WaterdogPE
+  source code is bundled in this repository.
+
+-------------------------------------------------------------------------------
+6. Runtime Dependencies
+-------------------------------------------------------------------------------
+Pywer has zero external PyPI runtime dependencies and uses only the Python
+3.10+ standard library (Python Software Foundation License Version 2).

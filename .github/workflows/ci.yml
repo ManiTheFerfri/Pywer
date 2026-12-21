@@ -1,0 +1,148 @@
+name: Pywer CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: Policy, Licensing & Workflow Gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Verify pure-stdlib runtime, governance files, and workflow hardening
+        run: |
+          python - <<'PY'
+          import ast
+          import pathlib
+          import re
+          import sys
+
+          # 1. Zero non-stdlib imports inside pywer/
+          stdlib = set(sys.stdlib_module_names)
+          bad_imports = []
+          for p in sorted(pathlib.Path("pywer").rglob("*.py")):
+              tree = ast.parse(p.read_text(encoding="utf-8-sig"), filename=str(p))
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Import):
+                      for alias in node.names:
+                          top = alias.name.split(".")[0]
+                          if top not in stdlib and top != "pywer":
+                              bad_imports.append((str(p), top))
+                  elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                      top = node.module.split(".")[0]
+                      if top not in stdlib and top != "pywer":
+                          bad_imports.append((str(p), top))
+          assert not bad_imports, f"Non-stdlib imports in pywer/: {bad_imports}"
+
+          # 2. Required licensing & governance files
+          required_files = [
+              "LICENSE",
+              "NOTICE",
+              "THIRD_PARTY_LICENSES.md",
+              "TRADEMARKS.md",
+              "SECURITY.md",
+              "CONTRIBUTING.md",
+              "CODE_OF_CONDUCT.md",
+              "AGENTS.md",
+              "licenses/pywer-upstream-MIT.txt",
+              "licenses/LGPL-3.0.txt",
+              "licenses/GPL-3.0.txt",
+              "licenses/CC0-1.0.txt",
+              "licenses/dragonfly-MIT.txt",
+          ]
+          missing = [f for f in required_files if not pathlib.Path(f).is_file()]
+          assert not missing, f"Missing required files: {missing}"
+
+          # 3. Workflow hardening: 40-char SHA pins & no GitHub expression injection inside run: blocks
+          expr_token = chr(36) + "{{"
+          sha_pin = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}(\s+#.*)?$")
+          for wf in sorted(pathlib.Path(".github/workflows").glob("*.yml")):
+              lines = wf.read_text(encoding="utf-8").splitlines()
+              in_run = False
+              run_indent = 0
+              for lineno, line in enumerate(lines, 1):
+                  stripped = line.lstrip(" ")
+                  indent = len(line) - len(stripped)
+                  if in_run:
+                      if stripped and indent <= run_indent:
+                          in_run = False
+                      elif expr_token in line:
+                          raise AssertionError(f"Unsafe expression in run block: {wf}:{lineno}: {line}")
+                  if stripped.startswith("run:"):
+                      rhs = stripped[4:].strip()
+                      if rhs in ("|", "|-", "|+", ">", ">-", ">+"):
+                          in_run = True
+                          run_indent = indent
+                      elif expr_token in rhs:
+                          raise AssertionError(f"Unsafe inline run expression: {wf}:{lineno}: {line}")
+                  elif stripped.startswith("uses:") or stripped.startswith("- uses:"):
+                      val = stripped.split("uses:", 1)[1].strip()
+                      assert sha_pin.match(val), f"Unpinned action in {wf}:{lineno}: {val}"
+
+          print("POLICY GATE PASSED")
+          PY
+
+  test:
+    name: Test (${{ matrix.os }} / Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            python-version: "3.10"
+          - os: ubuntu-24.04
+            python-version: "3.11"
+          - os: ubuntu-24.04
+            python-version: "3.12"
+          - os: ubuntu-24.04
+            python-version: "3.13"
+          - os: windows-latest
+            python-version: "3.12"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile check
+        run: python -m compileall -q pywer tests tools examples
+
+      - name: Run unit tests
+        run: python -m unittest discover tests/ -v
+
+      - name: Run smoke tests
+        run: |
+          python tools/smoke_test_plugins.py
+          python tools/smoke_test_entities.py
+          python tools/smoke_test_inventory.py
+          python tools/smoke_test_load.py
+
+      - name: Verify .pywer plugin packaging
+        run: |
+          python -c "import pathlib, subprocess, sys, tempfile; out = pathlib.Path(tempfile.gettempdir()) / 'SamplePlugin.pywer'; subprocess.check_call([sys.executable, 'tools/pywer_pack.py', 'examples/sample_plugin', '-o', str(out)]); assert out.is_file() and out.stat().st_size > 0; out.unlink(); print('PLUGIN PACK OK')"

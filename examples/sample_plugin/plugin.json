@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "main:SamplePlugin",
   "api_version": "1.0.0",
-  "author": "Antigravity Team",
+  "author": "ManiTheFerfri",
   "description": "Demonstration plugin showing Pywer 6-priority event bus, custom commands, scheduler, and virtual in-memory loading.",
-  "website": "https://github.com/EXBYPIXEL/Pywer"
+  "website": "https://github.com/ManiTheFerfri/Pywer"
 }
